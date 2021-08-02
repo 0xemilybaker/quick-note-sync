@@ -1,0 +1,9 @@
+# quick note sync ignores
+node_modules/
+dist/
+.env
+AGENTS.md
+*.pyc
+.DS_Store
+log/
+screenshots/
