@@ -1,6 +1,8 @@
 import argparse
 import logging
 
+from .queue import LocalQueue
+
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("daily_loom")
 
@@ -15,13 +17,18 @@ def build_parser():
 def run():
     parser = build_parser()
     args = parser.parse_args()
+    queue = LocalQueue()
 
     if args.command == "draft":
-        logger.info("draft command is still a TODO")
+        bundle = queue.capture(args.note or "")
+        queue.mark_ready(bundle)
+        logger.info("Captured new draft %s", bundle.draft.id)
     elif args.command == "queue":
-        logger.info("queue command is still a TODO")
+        ready = queue.ready_bundles()
+        logger.info("Ready bundle count: %s", len(ready))
     else:
-        logger.info("sync command is still a TODO")
+        count = queue.sync_all()
+        logger.info("Synced %s bundles", count)
 
 
 if __name__ == "__main__":
