@@ -1,0 +1,9 @@
+name: Daily Loom
+capture:
+  default_channel: diary
+  remind_before: 30
+sync:
+  mode: mock
+  targets:
+    - offline_handoff
+    - journal_archive
